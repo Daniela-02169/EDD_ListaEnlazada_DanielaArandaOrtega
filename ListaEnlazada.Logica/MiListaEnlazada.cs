@@ -71,6 +71,43 @@ namespace ListaEnlazada.Logica
             }
             _cantidad++;
         }
+        //Metodo llenar
+        public void Llenar(int cantidad, int minimo, int maximo)
+        {
+            Random oRandom = new Random();
+            for (int i = 0; i < cantidad; i++)
+            {
+                Agregar(oRandom.Next(minimo, maximo));
+            }
+        }
+
+        //Método limpiar
+        public void Limpiar()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+
+        //Método cambiar por posición
+        public void Cambiar(int numero, int posicion)
+        {
+            if (EstaVacia)
+            {
+                throw new Exception("La lista esta vacia");
+            }
+            if (posicion < 0 || posicion >= _cantidad)
+            {
+                throw new Exception("La posición no es valida");
+            }
+            Nodo actual = _inicio;
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente;
+            }
+            actual.Dato = numero;
+        }
+
         //Método Eliminar
         public void Eliminar(int posicion)
         {
@@ -107,6 +144,96 @@ namespace ListaEnlazada.Logica
             _cantidad--;
         }
 
+        //Método eliminar valor
+        public bool EliminarValor(int valor)
+        {
+            Nodo anterior = null;
+            Nodo actual = _inicio;
+
+            while (actual != null && actual.Dato != valor)
+            {
+                anterior = actual;
+                actual = actual.Siguiente;
+            }
+            if (actual == null)
+            {
+                return false;
+            }
+            if (anterior == null)
+            {
+                _inicio = actual.Siguiente;
+                if (_inicio == null)
+                {
+                    _fin = null;
+                }
+            }
+            else
+            {
+                anterior.Siguiente = actual.Siguiente;
+                if (actual == _fin)
+                {
+                    _fin = anterior;
+                }
+            }
+                _cantidad--;
+                return true;
+            }
+
+        //Método es par
+        public bool EsPar (int n)
+        {
+            if(n % 2 == 0)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        //Metodo obtener pares
+        public MiListaEnlazada ObtenerPares()
+        {
+            var listaPares = new MiListaEnlazada();
+            for(Nodo actual =_inicio; actual != null; actual = actual.Siguiente)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    listaPares.Agregar(actual.Dato);
+                }
+            }
+            return listaPares;
+        }
+
+        //Metodo es primo
+        public bool EsPrimo(int n)
+        {
+            if(n < 2)
+            {
+                return false;
+            }
+            for(long i = 2; i * i <=n; i++)
+            {
+                if(n % i == 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        //Método obtner primos
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            var listaPrimos = new MiListaEnlazada();
+            for(Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
+            {
+                if (actual.Dato == 1) { continue; }
+                if(EsPrimo(actual.Dato))
+                {
+                    listaPrimos.Agregar(actual.Dato);
+                }
+            }
+            return listaPrimos;
+        }
 
         //Metodo ToString
         public override string ToString()
@@ -121,8 +248,9 @@ namespace ListaEnlazada.Logica
 
             for (int i = 0; i < _cantidad; i++)
             {
-                salida = salida + $"{actual.Dato}";
+                salida = salida + $"{actual.Dato} ";
                 contador++;
+
                 if (contador > 9)
                 {
                     contador = 0;
